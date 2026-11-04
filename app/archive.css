@@ -242,3 +242,9 @@ h1,h2,h3{font-weight:400}.archive-hero{position:relative;min-height:calc(100svh 
     animation: none;
   }
 }
+
+
+/* The cinematic intro runs only on the first page load in a browser tab. */
+.intro-seen .typewriter-intro {
+  display: none;
+}
