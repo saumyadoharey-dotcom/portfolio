@@ -22,6 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <script dangerouslySetInnerHTML={{ __html: "try { if (sessionStorage.getItem('portfolio-intro-seen')) { document.documentElement.classList.add('intro-seen'); } else { sessionStorage.setItem('portfolio-intro-seen', '1'); } } catch {}" }} />
         <TypewriterIntro />
         <PortfolioMotion>{children}</PortfolioMotion>
       </body>
