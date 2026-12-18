@@ -12,7 +12,11 @@ export function generateStaticParams() { return projects.map(({slug})=>({slug}))
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug}=await params;
   const project=projects.find(p=>p.slug===slug);
-  return project ? {title:`${project.name} — Saumya`,description:`${project.line} ${project.roles}. A project by Saumya Doharey.`} : {title:'Project not found — Saumya'};
+  if (!project) return {title:'Project not found — Saumya Doharey'};
+  const title=`${project.name} — Saumya Doharey`;
+  const description=`${project.line} ${project.roles}. A ${project.cat.toLowerCase()} project by Saumya Doharey.`;
+  const url=`/work/${project.slug}`;
+  return {title,description,alternates:{canonical:url},openGraph:{type:'article',url,title,description,siteName:'Saumya Doharey',images:[{url:'/og.png',width:1200,height:630,alt:'Saumya Doharey — Filmmaker in the making'}]},twitter:{card:'summary_large_image',title,description,images:['/og.png']}};
 }
 export default async function ProjectPage({params}: Props) {
   const {slug}=await params;

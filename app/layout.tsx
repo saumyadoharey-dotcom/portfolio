@@ -7,11 +7,26 @@ import "./globals.css";
 import "./archive.css";
 import PortfolioMotion from "@/components/portfolio-motion";
 import TypewriterIntro from "@/components/typewriter-intro";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Saumya — In the making",
-  description: "Film, creative strategy and design. Selected work by Saumya Doharey.",
-
+  metadataBase: new URL(siteUrl),
+  title: "Saumya Doharey — Filmmaker & creative strategist",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: "Saumya Doharey — Filmmaker & creative strategist",
+    description: siteDescription,
+    locale: "en_IN",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Saumya Doharey — Filmmaker in the making" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saumya Doharey — Filmmaker & creative strategist",
+    description: siteDescription,
+    images: ["/og.png"],
+  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
