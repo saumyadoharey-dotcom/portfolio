@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
 import "./archive.css";
 import PortfolioMotion from "@/components/portfolio-motion";

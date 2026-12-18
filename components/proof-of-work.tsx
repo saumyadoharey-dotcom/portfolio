@@ -3,27 +3,13 @@
 import ProjectArtwork from '@/components/project-artwork';
 import { projectProof, type ProofItem } from '@/lib/project-proof';
 import { projects } from '@/lib/projects';
+import { driveFileId, youtubeId } from '@/lib/media';
 
 type Props = { slug: string };
 
-function driveFileId(url: string) {
-  const match = url.match(/\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
-  return match?.[1] ?? null;
-}
-
 function youtubeEmbed(url: string) {
-  try {
-    const parsed = new URL(url);
-    let id = '';
-    if (parsed.hostname.includes('youtu.be')) id = parsed.pathname.slice(1);
-    else if (parsed.hostname.includes('youtube.com')) {
-      if (parsed.pathname.startsWith('/shorts/')) id = parsed.pathname.split('/')[2] ?? '';
-      else id = parsed.searchParams.get('v') ?? '';
-    }
-    return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-  } catch {
-    return null;
-  }
+  const id = youtubeId(url);
+  return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 }
 
 function figmaEmbed(url: string) {
