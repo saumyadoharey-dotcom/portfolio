@@ -68,8 +68,14 @@ export default function ArchiveHero() {
       }}
     >
       <div className="archive-masthead">
-        <h1>Saumya Doharey</h1>
-        <p>Production, creative strategy &amp; design.</p>
+        <h1>
+          Saumya Doharey
+          <span className="sr-only">: filmmaker and creative strategist</span>
+        </h1>
+        <p>
+          <em>Filmmaker in the making,</em> working across production,
+          creative strategy &amp; design.
+        </p>
       </div>
 
       <aside className="archive-credits" aria-live="polite">
