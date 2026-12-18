@@ -1,6 +1,8 @@
 "use client";
 
-import { projectProof } from '@/lib/project-proof';
+import ProjectArtwork from '@/components/project-artwork';
+import { projectProof, type ProofItem } from '@/lib/project-proof';
+import { projects } from '@/lib/projects';
 
 type Props = { slug: string };
 
@@ -24,9 +26,34 @@ function youtubeEmbed(url: string) {
   }
 }
 
+function figmaEmbed(url: string) {
+  return `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(url)}`;
+}
+
+const kindLabel: Record<ProofItem['type'], string> = {
+  youtube: 'FILM',
+  'drive-video': 'FILM',
+  'drive-pdf': 'PDF / DOCUMENT',
+  image: 'IMAGE',
+  figma: 'FIGMA PROTOTYPE',
+  website: 'LIVE WEBSITE',
+  deck: 'PRESENTATION DECK',
+  link: 'EXTERNAL RESOURCE',
+};
+
+function defaultAction(type: ProofItem['type']) {
+  if (type === 'drive-pdf') return 'Open PDF ↗';
+  if (type === 'youtube' || type === 'drive-video') return 'Open media ↗';
+  if (type === 'deck') return 'Open deck ↗';
+  if (type === 'figma') return 'Open in Figma ↗';
+  if (type === 'website') return 'Visit site ↗';
+  return 'View item ↗';
+}
+
 export default function ProofOfWork({ slug }: Props) {
   const proof = projectProof[slug];
   if (!proof || proof.items.length === 0) return null;
+  const project = projects.find((item) => item.slug === slug);
 
   return (
     <section id="proof-of-work" className="proof-section" aria-labelledby="proof-title">
@@ -55,13 +82,21 @@ export default function ProofOfWork({ slug }: Props) {
                   <iframe src={yt} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
                 ) : driveEmbed ? (
                   <iframe src={driveEmbed} title={item.title} loading="lazy" allow="autoplay" allowFullScreen />
+                ) : item.type === 'figma' ? (
+                  <iframe src={figmaEmbed(item.url)} title={item.title} loading="lazy" allowFullScreen />
+                ) : item.type === 'website' ? (
+                  <iframe src={item.url} title={item.title} loading="lazy" />
                 ) : (
-                  <div className="proof-link-preview"><span>{item.type === 'drive-pdf' ? 'PDF / DOCUMENT' : item.type === 'drive-video' ? 'VIDEO FILE' : 'EXTERNAL RESOURCE'}</span><strong>{item.title}</strong></div>
+                  <a className="proof-link-preview proof-deck" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}, opens in a new tab`}>
+                    <span className="proof-deck-kind">{kindLabel[item.type]}</span>
+                    {project ? <ProjectArtwork project={project} /> : <strong>{item.title}</strong>}
+                    <span className="proof-deck-cta">{item.actionLabel ?? defaultAction(item.type)}</span>
+                  </a>
                 )}
               </div>
               <div className="proof-card-caption">
                 <div><h3>{item.title}</h3>{item.description ? <p>{item.description}</p> : null}</div>
-                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.actionLabel ?? (item.type === 'drive-pdf' ? 'Open PDF ↗' : item.type === 'youtube' || item.type === 'drive-video' ? 'Open media ↗' : 'View item ↗')}</a>
+                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.actionLabel ?? defaultAction(item.type)}</a>
               </div>
             </article>
           );

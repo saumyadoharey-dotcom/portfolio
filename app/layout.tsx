@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: "try { if (sessionStorage.getItem('portfolio-intro-seen')) { document.documentElement.classList.add('intro-seen'); } else { sessionStorage.setItem('portfolio-intro-seen', '1'); } } catch {}" }} />
         <TypewriterIntro />
