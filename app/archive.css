@@ -248,3 +248,21 @@ h1,h2,h3{font-weight:400}.archive-hero{position:relative;min-height:calc(100svh 
 .intro-seen .typewriter-intro {
   display: none;
 }
+
+/* Proof of work: deck link cards and embeds */
+.proof-card{box-shadow:none;border-color:#bbb}
+.proof-media{background:#efefeb}
+.proof-media>.proof-deck,.proof-deck{position:relative;display:flex;height:100%;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 20px;background:#efefeb;color:#222;transition:background .25s}
+.proof-deck:hover{background:#e6e6e1}
+.proof-deck:has(.logo-dark){background:#252525;color:#eeeee9}
+.proof-deck:has(.logo-dark):hover{background:#333}
+.proof-deck .project-logo-surface{padding:0;background:transparent}
+.proof-deck .project-logo-surface img{height:110px;width:70%}
+.proof-deck .project-logo-surface.full-bleed{position:static;flex:1;min-height:0}
+.proof-deck .project-logo-surface.full-bleed img{height:100%;max-height:150px;width:auto;object-fit:contain}
+.proof-deck-kind,.proof-deck-cta{font:10px/1.4 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.proof-deck-cta{align-self:flex-end;border-bottom:1px solid currentColor;padding-bottom:2px}
+.proof-deck:focus-visible{outline:2px solid #141414;outline-offset:-4px}
+
+/* Brand strip: text-only tiles must stay readable on dark backgrounds */
+.brand-dark .brand-name{color:#f4f4f2}

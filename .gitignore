@@ -20,3 +20,6 @@ dist/
 
 # Operating system
 .DS_Store
+
+# Next.js generated types
+next-env.d.ts
